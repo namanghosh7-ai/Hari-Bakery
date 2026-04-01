@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hari Bakery — PVR Saket, Delhi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --cream:      #FAF3E0;
+      --cream-dark: #F2E6C8;
+      --brown:      #6B3F1F;
+      --brown-light:#9B6A3A;
+      --gold:       #C8922A;
+      --terra:      #C4714B;
+      --text:       #3A2010;
+      --text-light: #7A5C3A;
+      --white:      #FFFFFF;
+      --shadow:     0 4px 24px rgba(107,63,31,0.10);
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a  { text-decoration: none; color: inherit; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+    h2.section-title {
+      font-size: clamp(2rem,4vw,3rem);
+      color: var(--brown);
+      margin-bottom: .4rem;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 1rem;
+      margin-bottom: 3rem;
+      font-style: italic;
+    }
+    .divider {
+      display: flex; align-items: center; justify-content: center;
+      gap: .8rem; margin-bottom: 2.8rem;
+    }
+    .divider::before,.divider::after {
+      content:''; flex:1; max-width:80px; height:1px; background:var(--gold);
+    }
+    .divider span { color:var(--gold); font-size:1.2rem; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top:0; left:0; width:100%; z-index:999;
+      background: rgba(250,243,224,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--cream-dark);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      box-shadow: 0 2px 12px rgba(107,63,31,0.07);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--brown);
+      font-style: italic;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display:flex; gap:2rem; list-style:none; }
+    .nav-links a {
+      font-size: .9rem; font-weight:700; letter-spacing:.06em;
+      text-transform: uppercase; color: var(--text-light);
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--brown);
+      color: var(--cream) !important;
+      padding: .45rem 1.2rem;
+      border-radius: 2rem;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--gold) !important; color: var(--white) !important; }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:26px; height:2px; background:var(--brown); border-radius:2px; transition:.3s; }
+
+    /* ===== HERO ===== */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(200,146,42,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(196,113,75,0.10) 0%, transparent 60%),
+        var(--cream);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--cream-dark);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: .35rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(3rem,8vw,6rem);
+      color: var(--brown);
+      line-height: 1.05;
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+    .hero p {
+      font-size: clamp(1rem,2vw,1.25rem);
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .btn {
+      display: inline-block; padding: .85rem 2.2rem;
+      border-radius: 3rem; font-weight:700; font-size:.95rem;
+      letter-spacing:.04em; cursor:pointer; transition: all .2s;
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background: var(--brown); color: var(--cream);
+    }
+    .btn-primary:hover { background: var(--gold); }
+    .btn-outline {
+      border-color: var(--brown); color: var(--brown);
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--brown); color: var(--cream); }
+    .hero-decor {
+      position: absolute;
+      font-size: 8rem; opacity:.04; pointer-events:none; user-select:none;
+    }
+    .hero-decor.tl { top:10%; left:5%; transform:rotate(-20deg); }
+    .hero-decor.br { bottom:10%; right:5%; transform:rotate(15deg); }
+    .hero-stats {
+      display: flex; gap:3rem; justify-content:center; flex-wrap:wrap;
+      margin-top: 4rem; padding-top:3rem;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .stat { text-align:center; }
+    .stat-num {
+      font-family:'Playfair Display',serif;
+      font-size:2.4rem; color:var(--gold); font-weight:700;
+    }
+    .stat-label { font-size:.85rem; color:var(--text-light); text-transform:uppercase; letter-spacing:.08em; }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 6rem 2rem; }
+    .container { max-width:1100px; margin:0 auto; }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center;
+    }
+    .about-img-wrap {
+      position:relative; border-radius:1.5rem; overflow:hidden;
+    }
+    .about-img-placeholder {
+      width:100%; height:380px;
+      background: linear-gradient(135deg, var(--cream-dark) 0%, var(--gold) 50%, var(--terra) 100%);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      border-radius:1.5rem; gap:.6rem;
+    }
+    .about-img-placeholder span { font-size:5rem; }
+    .about-img-placeholder p { color:var(--white); font-weight:700; font-size:1.1rem; opacity:.9; }
+    .about-tag {
+      position:absolute; bottom:1.2rem; left:1.2rem;
+      background:var(--white); border-radius:.8rem; padding:.8rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .about-tag strong { color:var(--brown); font-family:'Playfair Display',serif; font-size:1.1rem; }
+    .about-tag p { font-size:.8rem; color:var(--text-light); }
+    .about-text h2 { font-size:clamp(1.8rem,3vw,2.5rem); color:var(--brown); margin-bottom:1rem; }
+    .about-text p { color:var(--text-light); margin-bottom:1rem; }
+    .owner-card {
+      display:flex; align-items:center; gap:1rem; margin-top:1.5rem;
+      padding:1rem 1.2rem; background:var(--cream); border-radius:1rem;
+      border-left:4px solid var(--gold);
+    }
+    .owner-avatar {
+      width:52px; height:52px; background:var(--gold); border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.5rem; flex-shrink:0;
+    }
+    .owner-info strong { color:var(--brown); font-family:'Playfair Display',serif; }
+    .owner-info span { font-size:.85rem; color:var(--text-light); }
+
+    /* ===== MENU ===== */
+    #menu { background: var(--cream); }
+    .menu-tabs {
+      display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem;
+    }
+    .tab-btn {
+      padding:.5rem 1.5rem; border-radius:2rem; border:2px solid var(--cream-dark);
+      background:var(--white); color:var(--text-light); font-weight:700;
+      font-size:.88rem; cursor:pointer; transition:all .2s; letter-spacing:.04em;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background:var(--brown); border-color:var(--brown); color:var(--cream);
+    }
+    .menu-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.5rem;
+    }
+    .menu-card {
+      background:var(--white); border-radius:1.2rem;
+      padding:1.5rem; box-shadow:var(--shadow);
+      transition: transform .2s, box-shadow .2s;
+      display:flex; flex-direction:column; gap:.5rem;
+    }
+    .menu-card:hover { transform:translateY(-4px); box-shadow:0 8px 32px rgba(107,63,31,0.15); }
+    .menu-card-icon { font-size:2.5rem; }
+    .menu-card h4 { font-size:1.1rem; color:var(--brown); }
+    .menu-card p { font-size:.88rem; color:var(--text-light); flex:1; }
+    .menu-card-footer { display:flex; align-items:center; justify-content:space-between; margin-top:.5rem; }
+    .price { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.1rem; font-weight:700; }
+    .badge { font-size:.72rem; background:var(--cream); color:var(--terra); font-weight:700;
+      padding:.2rem .7rem; border-radius:1rem; border:1px solid var(--terra); }
+
+    /* ===== GALLERY ===== */
+    #gallery { background: var(--white); }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto;
+      gap:1rem;
+    }
+    .gallery-item {
+      border-radius:1rem; overflow:hidden;
+      position:relative; cursor:pointer;
+    }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .gallery-placeholder {
+      width:100%; height:200px;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:.4rem; transition: transform .3s;
+    }
+    .gallery-item:first-child .gallery-placeholder { height:100%; min-height:300px; }
+    .gallery-item:hover .gallery-placeholder { transform:scale(1.04); }
+    .gallery-placeholder span { font-size:2.5rem; }
+    .gallery-placeholder p { font-size:.8rem; font-weight:700; color:var(--white); text-align:center; padding:0 .5rem; }
+    .gallery-overlay {
+      position:absolute; inset:0; background:rgba(107,63,31,0);
+      display:flex; align-items:center; justify-content:center;
+      transition: background .3s;
+    }
+    .gallery-item:hover .gallery-overlay { background:rgba(107,63,31,0.35); }
+    .gallery-overlay-icon { font-size:2rem; opacity:0; transition: opacity .3s; }
+    .gallery-item:hover .gallery-overlay-icon { opacity:1; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: var(--cream); }
+    .test-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1.5rem; }
+    .test-card {
+      background:var(--white); border-radius:1.2rem; padding:2rem;
+      box-shadow:var(--shadow); position:relative;
+    }
+    .test-card::before {
+      content:'"'; font-family:'Playfair Display',serif;
+      position:absolute; top:1rem; right:1.5rem;
+      font-size:5rem; color:var(--cream-dark); line-height:1;
+    }
+    .stars { color:var(--gold); font-size:1.1rem; margin-bottom:.8rem; }
+    .test-card p { color:var(--text-light); font-style:italic; margin-bottom:1.2rem; }
+    .test-author { display:flex; align-items:center; gap:.8rem; }
+    .test-avatar {
+      width:42px; height:42px; border-radius:50%; background:var(--cream-dark);
+      display:flex;align-items:center;justify-content:center; font-size:1.2rem; flex-shrink:0;
+    }
+    .test-author strong { color:var(--brown); font-size:.95rem; }
+    .test-author span { font-size:.8rem; color:var(--text-light); }
+
+    /* ===== BOOKING ===== */
+    #booking { background: var(--brown); }
+    #booking h2.section-title { color:var(--cream); }
+    #booking .section-sub { color:rgba(250,243,224,0.7); }
+    #booking .divider::before, #booking .divider::after { background:var(--gold); }
+    .booking-form {
+      max-width:720px; margin:0 auto;
+      background:rgba(255,255,255,0.08); border-radius:1.5rem;
+      padding:2.5rem; border:1px solid rgba(200,146,42,0.3);
+    }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
+    .form-group { display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem; }
+    .form-group label { font-size:.85rem; font-weight:700; color:rgba(250,243,224,0.8); letter-spacing:.05em; }
+    .form-group input, .form-group select, .form-group textarea {
+      background:rgba(255,255,255,0.1); border:1px solid rgba(200,146,42,0.4);
+      border-radius:.7rem; padding:.75rem 1rem; color:var(--cream);
+      font-family:'Lato',sans-serif; font-size:1rem; outline:none;
+      transition: border-color .2s;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color:rgba(250,243,224,0.4); }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color:var(--gold);
+    }
+    .form-group select option { background:var(--brown); color:var(--cream); }
+    .form-group textarea { resize:vertical; min-height:100px; }
+    .btn-submit {
+      width:100%; padding:1rem; background:var(--gold); color:var(--white);
+      border:none; border-radius:3rem; font-family:'Lato',sans-serif;
+      font-size:1rem; font-weight:700; letter-spacing:.05em;
+      cursor:pointer; transition:background .2s; margin-top:.5rem;
+    }
+    .btn-submit:hover { background:var(--terra); }
+
+    /* ===== CONTACT ===== */
+    #contact { background: var(--white); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:4rem; align-items:start; }
+    .contact-info h3 { font-size:1.6rem; color:var(--brown); margin-bottom:1.5rem; }
+    .contact-item {
+      display:flex; gap:1rem; align-items:flex-start; margin-bottom:1.5rem;
+    }
+    .contact-icon {
+      width:46px; height:46px; background:var(--cream); border-radius:.8rem;
+      display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;
+    }
+    .contact-item strong { color:var(--brown); display:block; margin-bottom:.2rem; }
+    .contact-item p, .contact-item a { color:var(--text-light); font-size:.95rem; }
+    .contact-item a:hover { color:var(--gold); }
+    .contact-form { display:flex; flex-direction:column; gap:1rem; }
+    .contact-form input, .contact-form textarea {
+      border:1px solid var(--cream-dark); border-radius:.7rem; padding:.75rem 1rem;
+      font-family:'Lato',sans-serif; font-size:1rem; outline:none;
+      background:var(--cream); color:var(--text); transition:border-color .2s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { border-color:var(--gold); }
+    .contact-form textarea { min-height:120px; resize:vertical; }
+    .contact-form button {
+      background:var(--brown); color:var(--cream); border:none;
+      border-radius:3rem; padding:.9rem 2rem; font-family:'Lato',sans-serif;
+      font-size:1rem; font-weight:700; cursor:pointer; transition:background .2s;
+    }
+    .contact-form button:hover { background:var(--gold); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background:var(--text); color:rgba(250,243,224,0.7);
+      text-align:center; padding:2.5rem 2rem;
+    }
+    footer .footer-logo {
+      font-family:'Playfair Display',serif; font-size:1.8rem;
+      color:var(--cream); font-style:italic; margin-bottom:.5rem;
+    }
+    footer .footer-logo span { color:var(--gold); }
+    footer p { font-size:.88rem; }
+    footer a { color:var(--gold); }
+
+    /* ===== SCROLL ANIMATION ===== */
+    .fade-up {
+      opacity:0; transform:translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+
+    /* ===== SUCCESS MESSAGE ===== */
+    .success-msg {
+      display:none; background:rgba(200,146,42,0.2); border:1px solid var(--gold);
+      border-radius:.7rem; padding:1rem; text-align:center; color:var(--cream);
+      margin-top:1rem; font-weight:700;
+    }
+    .contact-success {
+      display:none; background:var(--cream-dark); border:1px solid var(--gold);
+      border-radius:.7rem; padding:1rem; text-align:center; color:var(--brown);
+      font-weight:700;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:900px) {
+      .about-grid { grid-template-columns:1fr; }
+      .contact-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .gallery-item:first-child { grid-column:span 2; }
+    }
+    @media(max-width:700px) {
+      .nav-links { display:none; flex-direction:column; position:absolute;
+        top:70px; left:0; width:100%; background:var(--cream);
+        padding:1.5rem 2rem; gap:1.2rem; box-shadow:0 8px 24px rgba(0,0,0,0.1); }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+      .form-row { grid-template-columns:1fr; }
+      .hero-stats { gap:1.5rem; }
+      .gallery-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:480px) {
+      .gallery-grid { grid-template-columns:1fr; }
+      .gallery-item:first-child { grid-column:span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-logo">Hari <span>Bakery</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-decor tl">🥐</div>
+  <div class="hero-decor br">☕</div>
+  <div class="hero container">
+    <div class="hero-badge">✦ Freshly Baked Every Morning ✦</div>
+    <h1>Hari <em>Bakery</em></h1>
+    <p>Custom cakes, artisan sourdough breads & handcrafted espresso drinks — baked with love in the heart of Saket, Delhi.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">Explore Menu</a>
+      <a href="#booking" class="btn btn-outline">Place an Order</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">8+</div><div class="stat-label">Years of Baking</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Menu Items</div></div>
+      <div class="stat"><div class="stat-num">5000+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fresh Daily</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-up">
+      <div class="about-img-wrap">
+        <div class="about-img-placeholder">
+          <span>🏪</span>
+          <p>Hari Bakery, PVR Saket</p>
+        </div>
+        <div class="about-tag">
+          <strong>Est. 2016</strong>
+          <p>Serving Delhi with love</p>
+        </div>
+      </div>
+      <div class="about-text">
+        <h2>A Story Baked in Passion</h2>
+        <p>Nestled near PVR Saket Anupam in the heart of South Delhi, <strong>Hari Bakery</strong> has been a beloved neighbourhood destination for fresh, handcrafted bakes since 2016.</p>
+        <p>Every item on our menu is prepared from scratch using the finest local ingredients — no preservatives, no shortcuts. From fluffy sourdough loaves pulled straight from the oven to elaborate custom celebration cakes, every bite tells a story.</p>
+        <p>We believe great food brings people together. Whether you're stopping in for a morning espresso or ordering a custom cake for a milestone moment, we pour the same warmth and care into every creation.</p>
+        <div class="owner-card">
+          <div class="owner-avatar">👩‍🍳</div>
+          <div class="owner-info">
+            <strong>Chaitravi Rathore</strong><br>
+            <span>Founder & Head Baker</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu">
+  <div class="container">
+    <h2 class="section-title fade-up">Our Menu</h2>
+    <p class="section-sub fade-up">Made fresh every morning — simple ingredients, extraordinary taste</p>
+    <div class="divider fade-up"><span>✦</span></div>
+    <div class="menu-tabs fade-up">
+      <button class="tab-btn active" onclick="filterMenu('all',this)">All Items</button>
+      <button class="tab-btn" onclick="filterMenu('breads',this)">Breads</button>
+      <button class="tab-btn" onclick="filterMenu('cakes',this)">Cakes</button>
+      <button class="tab-btn" onclick="filterMenu('coffee',this)">Coffee</button>
+      <button class="tab-btn" onclick="filterMenu('pastry',this)">Pastries</button>
+    </div>
+    <div class="menu-grid fade-up" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery">
+  <div class="container">
+    <h2 class="section-title fade-up">Our Gallery</h2>
+    <p class="section-sub fade-up">A peek inside our kitchen — where magic happens every day</p>
+    <div class="divider fade-up"><span>✦</span></div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#C8922A,#9B6A3A);">
+          <span>🎂</span><p>Signature Custom Cakes</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#C4714B,#C8922A);">
+          <span>🍞</span><p>Sourdough Breads</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#9B6A3A,#6B3F1F);">
+          <span>☕</span><p>Artisan Espresso</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#6B3F1F,#C4714B);">
+          <span>🥐</span><p>Fresh Croissants</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#C8922A,#C4714B);">
+          <span>🧁</span><p>Cupcake Selection</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#9B6A3A,#C8922A);">
+          <span>🍰</span><p>Tea Cakes & Slices</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder" style="background:linear-gradient(135deg,#6B3F1F,#9B6A3A);">
+          <span>🥖</span><p>Multigrain Loaves</p>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-overlay-icon">🔍</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <h2 class="section-title fade-up">What People Say</h2>
+    <p class="section-sub fade-up">Real reviews from our wonderful customers</p>
+    <div class="divider fade-up"><span>✦</span></div>
+    <div class="test-grid fade-up">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>The custom birthday cake from Hari Bakery was absolutely stunning. The taste was even better than the looks — moist, perfectly sweet, and everyone at the party loved it!</p>
+        <div class="test-author">
+          <div class="test-avatar">😊</div>
+          <div>
+            <strong>Priya Sharma</strong><br>
+            <span>Malviya Nagar, Delhi</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>I visit every Sunday for the sourdough. It's the best in South Delhi — crispy crust, chewy inside. The espresso is also top-notch. Feels like a little piece of a European café right here!</p>
+        <div class="test-author">
+          <div class="test-avatar">😄</div>
+          <div>
+            <strong>Rahul Mehta</strong><br>
+            <span>Saket, Delhi</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>Ordered a wedding anniversary cake on short notice and Chaitravi delivered beyond expectations. Beautiful design, delicious flavour, and delivered right on time. Highly recommend!</p>
+        <div class="test-author">
+          <div class="test-avatar">🥰</div>
+          <div>
+            <strong>Ananya Kapoor</strong><br>
+            <span>Green Park, Delhi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BOOKING ===== -->
+<section id="booking">
+  <div class="container">
+    <h2 class="section-title fade-up">Place an Order</h2>
+    <p class="section-sub fade-up">Custom cakes, bulk orders, or daily bookings — we've got you covered</p>
+    <div class="divider fade-up"><span>✦</span></div>
+    <div class="booking-form fade-up">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Rahul Sharma" id="bName"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98000 00000" id="bPhone"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Order Type</label>
+          <select id="bType">
+            <option value="">Select type…</option>
+            <option>Custom Cake</option>
+            <option>Sourdough Bread</option>
+            <option>Pastries & Croissants</option>
+            <option>Coffee & Drinks</option>
+            <option>Bulk / Catering Order</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="bDate"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Special Instructions</label>
+        <textarea placeholder="e.g. Birthday cake for 20 people, chocolate flavour, name on top: Happy Birthday Riya!" id="bNote"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitBooking()">🎂 Submit Order Request</button>
+      <div class="success-msg" id="bookingSuccess">✅ Order received! We'll call you within 2 hours to confirm.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title fade-up">Get In Touch</h2>
+    <p class="section-sub fade-up">We'd love to hear from you — visit us or drop a message</p>
+    <div class="divider fade-up"><span>✦</span></div>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <h3>Visit Us</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <strong>Address</strong>
+            <p>Near PVR Saket Anupam,<br>Saket, New Delhi — 110017</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <strong>Phone</strong>
+            <a href="tel:9899356734">+91 98993 56734</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div>
+            <strong>Email</strong>
+            <a href="mailto:hari.bakery26@gmail.com">hari.bakery26@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <strong>Opening Hours</strong>
+            <p>Mon – Sat: 7:30 AM – 9:00 PM<br>Sunday: 8:00 AM – 7:00 PM</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <input type="text" placeholder="Your Name" id="cName"/>
+          <input type="email" placeholder="Your Email" id="cEmail"/>
+          <input type="text" placeholder="Subject" id="cSubject"/>
+          <textarea placeholder="Your message…" id="cMessage"></textarea>
+          <button onclick="submitContact()">Send Message →</button>
+          <div class="contact-success" id="contactSuccess">✅ Message sent! We'll get back to you soon.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-logo">Hari <span>Bakery</span></div>
+  <p>Near PVR Saket Anupam, New Delhi &nbsp;|&nbsp; <a href="tel:9899356734">+91 98993 56734</a> &nbsp;|&nbsp; <a href="mailto:hari.bakery26@gmail.com">hari.bakery26@gmail.com</a></p>
+  <p style="margin-top:.6rem;font-size:.8rem;opacity:.5;">© 2025 Hari Bakery. Made with 🧡 in Delhi.</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* --- NAV TOGGLE --- */
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  /* close nav on link click (mobile) */
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  /* --- MENU DATA --- */
+  const menuItems = [
+    { cat:'breads', icon:'🍞', name:'Classic Sourdough', desc:'Slow-fermented, crispy crust with a chewy, airy interior.', price:'₹180', badge:'' },
+    { cat:'breads', icon:'🌾', name:'Multigrain Loaf', desc:'Loaded with seeds and grains — healthy, hearty, delicious.', price:'₹160', badge:'Bestseller' },
+    { cat:'breads', icon:'🫓', name:'Focaccia Bread', desc:'Rosemary & olive oil Italian flatbread, baked to golden perfection.', price:'₹140', badge:'' },
+    { cat:'cakes', icon:'🎂', name:'Custom Celebration Cake', desc:'Fully personalized cakes for any occasion — your design, your flavour.', price:'₹800+', badge:'Custom' },
+    { cat:'cakes', icon:'🍫', name:'Chocolate Truffle Cake', desc:'Rich dark chocolate layers with velvety ganache frosting.', price:'₹650', badge:'Popular' },
+    { cat:'cakes', icon:'🍰', name:'Mango Cream Cake', desc:'Light vanilla sponge with fresh mango cream and fruit topping.', price:'₹580', badge:'' },
+    { cat:'coffee', icon:'☕', name:'Espresso', desc:'Single origin, double shot — bold and beautifully balanced.', price:'₹90', badge:'' },
+    { cat:'coffee', icon:'🥛', name:'Cappuccino', desc:'Silky microfoam on top of rich espresso. The café classic.', price:'₹130', badge:'Popular' },
+    { cat:'coffee', icon:'🧋', name:'Cold Brew', desc:'12-hour slow steeped cold brew — smooth and low-acid.', price:'₹150', badge:'' },
+    { cat:'pastry', icon:'🥐', name:'Butter Croissant', desc:'Classic flaky, buttery French croissant baked fresh each morning.', price:'₹80', badge:'' },
+    { cat:'pastry', icon:'🧁', name:'Cupcakes (Box of 6)', desc:'Assorted flavours with whipped buttercream frosting.', price:'₹360', badge:'Bestseller' },
+    { cat:'pastry', icon:'🍩', name:'Danish Pastry', desc:'Light, layered pastry with fruit jam filling and sugar glaze.', price:'₹95', badge:'' },
+  ];
+
+  let currentCat = 'all';
+
+  function renderMenu(cat) {
+    const grid = document.getElementById('menuGrid');
+    const filtered = cat === 'all' ? menuItems : menuItems.filter(i => i.cat === cat);
+    grid.innerHTML = filtered.map(item => `
+      <div class="menu-card">
+        <div class="menu-card-icon">${item.icon}</div>
+        <h4>${item.name}</h4>
+        <p>${item.desc}</p>
+        <div class="menu-card-footer">
+          <span class="price">${item.price}</span>
+          ${item.badge ? `<span class="badge">${item.badge}</span>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu(cat);
+  }
+
+  renderMenu('all');
+
+  /* --- BOOKING FORM --- */
+  function submitBooking() {
+    const name = document.getElementById('bName').value.trim();
+    const phone = document.getElementById('bPhone').value.trim();
+    const type = document.getElementById('bType').value;
+    const date = document.getElementById('bDate').value;
+    if (!name || !phone || !type || !date) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('bookingSuccess').style.display = 'block';
+    ['bName','bPhone','bNote'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('bType').value = '';
+    document.getElementById('bDate').value = '';
+  }
+
+  /* --- CONTACT FORM --- */
+  function submitContact() {
+    const name = document.getElementById('cName').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const msg = document.getElementById('cMessage').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+    document.getElementById('contactSuccess').style.display = 'block';
+    ['cName','cEmail','cSubject','cMessage'].forEach(id => document.getElementById(id).value = '');
+  }
+
+  /* --- SCROLL ANIMATIONS --- */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
